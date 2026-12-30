@@ -4,6 +4,7 @@ Test script to verify logout functionality
 """
 
 import requests
+from urllib.parse import urlparse
 import json
 
 def test_logout_endpoint():
@@ -32,10 +33,10 @@ def test_logout_endpoint():
         location = response.headers.get('Location', '')
         print(f"Redirect location: {location}")
         
-        if response.status_code == 302:  # Redirect to skipping-stones
+        if response.status_code == 302:  # Redirect to the game
             print("✓ Logout endpoint redirects correctly")
-            # Check that it redirects to skipping-stones, not login
-            if 'skipping-stones' in location:
+            # Check that it redirects to the game, not login
+            if urlparse(location).path == '/':
                 print("✓ Logout redirects to game page (not Google sign-in)")
             else:
                 print(f"✗ Logout redirects to unexpected location: {location}")
@@ -149,7 +150,7 @@ def test_browser_logout_flow():
     
     # Test 1: Simulate accessing the game page
     try:
-        response = session.get(f"{base_url}/skipping-stones")
+        response = session.get(f"{base_url}/")
         if response.status_code == 200:
             print("✓ Game page accessible")
         else:
@@ -176,7 +177,7 @@ def test_browser_logout_flow():
         response = session.get(f"{base_url}/logout", allow_redirects=False)
         if response.status_code == 302:
             location = response.headers.get('Location', '')
-            if 'skipping-stones' in location:
+            if urlparse(location).path == '/':
                 print("✓ Logout redirects to game page")
             else:
                 print(f"✗ Logout redirects to unexpected location: {location}")

@@ -63,7 +63,7 @@ Configured via `.env` file (see README.md for full list). Key vars: `SECRET_KEY`
 
 ## API Structure
 
-Web routes: `/` (redirect), `/login`, `/callback`, `/logout`, `/skipping-stones`
+Web routes: `/` (the game), `/login`, `/callback`, `/logout`, `/skipping-stones` (301 to `/`, for old links)
 
 API endpoints under `/api/`:
 - `game-state/save`, `game-state/load`, `game-state/save-all-levels`, `game-state/load-all-levels`, `game-state/complete-level` — Game persistence
