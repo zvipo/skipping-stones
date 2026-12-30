@@ -240,9 +240,6 @@ def verify_google_id_token(id_token):
     except Exception as e:
         return None
 
-@app.route('/')
-def index():
-    return redirect(url_for('skipping_stones'))
 
 @app.route('/login')
 def login():
@@ -406,9 +403,14 @@ def switch_account():
     # Redirect to login with account selection
     return redirect(url_for('login'))
 
-@app.route('/skipping-stones')
+@app.route('/')
 def skipping_stones():
     return render_template('skipping_stones.html')
+
+@app.route('/skipping-stones')
+def legacy_game_path():
+    """The game used to live here. Keep old links and bookmarks working."""
+    return redirect(url_for('skipping_stones', **request.args.to_dict(flat=False)), code=301)
 
 def _build_full_board_marbles(shape_id):
     """Generate a full-board level for a shape: all valid cells except the center."""

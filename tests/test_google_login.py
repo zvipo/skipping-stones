@@ -5,6 +5,7 @@ Note: These tests require Google OAuth credentials to be configured
 """
 
 import requests
+from urllib.parse import urlparse
 import json
 import os
 from unittest.mock import patch, MagicMock
@@ -74,10 +75,10 @@ def test_callback_endpoint_without_code():
     try:
         response = requests.get(f"{base_url}/callback")
         
-        # The callback endpoint should redirect to skipping-stones when no code is provided
+        # The callback endpoint should redirect to the game when no code is provided
         if response.status_code == 302:
             location = response.headers.get('Location', '')
-            if 'skipping-stones' in location:
+            if urlparse(location).path == '/':
                 print("✓ Callback redirects to game page when no code provided")
                 return True
             else:
